@@ -1,0 +1,1421 @@
+openapi: 3.0.3
+info:
+  title: ''
+  version: 0.0.0
+paths:
+  /api/constraints/:
+    get:
+      operationId: constraints_list
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Constraints'
+          description: ''
+    post:
+      operationId: constraints_create
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Constraints'
+          description: ''
+  /api/constraints/{id}/:
+    get:
+      operationId: constraints_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this constraints.
+        required: true
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Constraints'
+          description: ''
+    put:
+      operationId: constraints_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this constraints.
+        required: true
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Constraints'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Constraints'
+          description: ''
+    patch:
+      operationId: constraints_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this constraints.
+        required: true
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedConstraints'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedConstraints'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedConstraints'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Constraints'
+          description: ''
+    delete:
+      operationId: constraints_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this constraints.
+        required: true
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/generate-plan/:
+    post:
+      operationId: generate_plan_create
+      tags:
+      - generate-plan
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/rooms/:
+    get:
+      operationId: rooms_list
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OperationRoom'
+          description: ''
+    post:
+      operationId: rooms_create
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationRoom'
+          description: ''
+  /api/rooms/{id}/:
+    get:
+      operationId: rooms_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this operation room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationRoom'
+          description: ''
+    put:
+      operationId: rooms_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this operation room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OperationRoom'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationRoom'
+          description: ''
+    patch:
+      operationId: rooms_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this operation room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOperationRoom'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOperationRoom'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOperationRoom'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationRoom'
+          description: ''
+    delete:
+      operationId: rooms_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this operation room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/schedules/:
+    get:
+      operationId: schedules_list
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Schedule'
+          description: ''
+    post:
+      operationId: schedules_create
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+  /api/schedules/{id}/:
+    get:
+      operationId: schedules_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+    put:
+      operationId: schedules_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+    patch:
+      operationId: schedules_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSchedule'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: ''
+    delete:
+      operationId: schedules_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schedule.
+        required: true
+      tags:
+      - schedules
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/surgeons/:
+    get:
+      operationId: surgeons_list
+      tags:
+      - surgeons
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Surgeon'
+          description: ''
+    post:
+      operationId: surgeons_create
+      tags:
+      - surgeons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgeon'
+          description: ''
+  /api/surgeons/{id}/:
+    get:
+      operationId: surgeons_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgeon.
+        required: true
+      tags:
+      - surgeons
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgeon'
+          description: ''
+    put:
+      operationId: surgeons_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgeon.
+        required: true
+      tags:
+      - surgeons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Surgeon'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgeon'
+          description: ''
+    patch:
+      operationId: surgeons_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgeon.
+        required: true
+      tags:
+      - surgeons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgeon'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgeon'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgeon'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgeon'
+          description: ''
+    delete:
+      operationId: surgeons_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgeon.
+        required: true
+      tags:
+      - surgeons
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/surgeries/:
+    get:
+      operationId: surgeries_list
+      tags:
+      - surgeries
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Surgery'
+          description: ''
+    post:
+      operationId: surgeries_create
+      tags:
+      - surgeries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgery'
+          description: ''
+  /api/surgeries/{id}/:
+    get:
+      operationId: surgeries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgery.
+        required: true
+      tags:
+      - surgeries
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgery'
+          description: ''
+    put:
+      operationId: surgeries_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgery.
+        required: true
+      tags:
+      - surgeries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Surgery'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgery'
+          description: ''
+    patch:
+      operationId: surgeries_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgery.
+        required: true
+      tags:
+      - surgeries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgery'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgery'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSurgery'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Surgery'
+          description: ''
+    delete:
+      operationId: surgeries_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this surgery.
+        required: true
+      tags:
+      - surgeries
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/teams/:
+    get:
+      operationId: teams_list
+      tags:
+      - teams
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnesthesiaTeam'
+          description: ''
+    post:
+      operationId: teams_create
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnesthesiaTeam'
+          description: ''
+  /api/teams/{id}/:
+    get:
+      operationId: teams_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this anesthesia team.
+        required: true
+      tags:
+      - teams
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnesthesiaTeam'
+          description: ''
+    put:
+      operationId: teams_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this anesthesia team.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnesthesiaTeam'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnesthesiaTeam'
+          description: ''
+    patch:
+      operationId: teams_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this anesthesia team.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAnesthesiaTeam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAnesthesiaTeam'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAnesthesiaTeam'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnesthesiaTeam'
+          description: ''
+    delete:
+      operationId: teams_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this anesthesia team.
+        required: true
+      tags:
+      - teams
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    AnesthesiaTeam:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+    BlankEnum:
+      enum:
+      - ''
+    Constraints:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        is_active:
+          type: boolean
+        weight:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        rule_type:
+          $ref: '#/components/schemas/RuleTypeEnum'
+      required:
+      - description
+      - id
+      - name
+      - rule_type
+    NullEnum:
+      enum:
+      - null
+    OffDayEnum:
+      enum:
+      - Pazartesi
+      - Salı
+      - Çarşamba
+      - Perşembe
+      - Cuma
+      type: string
+      description: |-
+        * `Pazartesi` - Pazartesi
+        * `Salı` - Salı
+        * `Çarşamba` - Çarşamba
+        * `Perşembe` - Perşembe
+        * `Cuma` - Cuma
+    OperationRoom:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        room_type:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+      - room_type
+    PatchedAnesthesiaTeam:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+    PatchedConstraints:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        is_active:
+          type: boolean
+        weight:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        rule_type:
+          $ref: '#/components/schemas/RuleTypeEnum'
+    PatchedOperationRoom:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        room_type:
+          type: string
+          maxLength: 100
+    PatchedSchedule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        start_slot:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        end_slot:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        start_time:
+          type: string
+          readOnly: true
+        end_time:
+          type: string
+          readOnly: true
+        date:
+          type: string
+          format: date
+          readOnly: true
+        room:
+          type: integer
+        room_name:
+          type: string
+          readOnly: true
+        surgeon:
+          type: integer
+        surgeon_name:
+          type: string
+          readOnly: true
+        surgery:
+          type: integer
+        surgery_name:
+          type: string
+          readOnly: true
+        team:
+          type: integer
+        team_name:
+          type: string
+          readOnly: true
+    PatchedSurgeon:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        specialty:
+          type: string
+          maxLength: 100
+        off_day:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/OffDayEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+    PatchedSurgery:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        required_room:
+          type: integer
+          nullable: true
+        required_room_name:
+          type: string
+          readOnly: true
+        priority:
+          $ref: '#/components/schemas/PriorityEnum'
+        patient_name:
+          type: string
+          maxLength: 100
+        operation_name:
+          type: string
+          maxLength: 100
+        duration_slots:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    PriorityEnum:
+      enum:
+      - Düşük
+      - Orta
+      - Yüksek
+      - Kritik
+      type: string
+      description: |-
+        * `Düşük` - Düşük
+        * `Orta` - Orta
+        * `Yüksek` - Yüksek
+        * `Kritik` - Kritik
+    RuleTypeEnum:
+      enum:
+      - HARD
+      - SOFT
+      type: string
+      description: |-
+        * `HARD` - Hard Constraint (Kesin)
+        * `SOFT` - Soft Constraint(Esnek)
+    Schedule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        start_slot:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        end_slot:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        start_time:
+          type: string
+          readOnly: true
+        end_time:
+          type: string
+          readOnly: true
+        date:
+          type: string
+          format: date
+          readOnly: true
+        room:
+          type: integer
+        room_name:
+          type: string
+          readOnly: true
+        surgeon:
+          type: integer
+        surgeon_name:
+          type: string
+          readOnly: true
+        surgery:
+          type: integer
+        surgery_name:
+          type: string
+          readOnly: true
+        team:
+          type: integer
+        team_name:
+          type: string
+          readOnly: true
+      required:
+      - date
+      - end_slot
+      - end_time
+      - id
+      - room
+      - room_name
+      - start_slot
+      - start_time
+      - surgeon
+      - surgeon_name
+      - surgery
+      - surgery_name
+      - team
+      - team_name
+    Surgeon:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        specialty:
+          type: string
+          maxLength: 100
+        off_day:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/OffDayEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+      required:
+      - id
+      - name
+      - specialty
+    Surgery:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        required_room:
+          type: integer
+          nullable: true
+        required_room_name:
+          type: string
+          readOnly: true
+        priority:
+          $ref: '#/components/schemas/PriorityEnum'
+        patient_name:
+          type: string
+          maxLength: 100
+        operation_name:
+          type: string
+          maxLength: 100
+        duration_slots:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - duration_slots
+      - id
+      - operation_name
+      - patient_name
+      - priority
+      - required_room_name
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
